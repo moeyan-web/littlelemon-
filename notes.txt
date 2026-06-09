@@ -1,0 +1,44 @@
+=== LittleLemon API - User Credentials ===
+
+SUPERUSER / ADMIN:
+  Username: admin
+  Password: admin@1234
+  Token: b32176bc0a88938eb57574bd60cdb8edc91dd2f1
+
+MANAGER USER:
+  Username: manager1
+  Password: manager@1234
+  Token: 44b5c10f77e1d5afc1412b22bf08151affda8d28
+  Group: Manager
+
+DELIVERY CREW USER:
+  Username: delivery1
+  Password: delivery@1234
+  Token: 937130e618ae473224ce8208b20830a07c7d4961
+  Group: Delivery crew
+
+CUSTOMER USER:
+  Username: customer1
+  Password: customer@1234
+  Token: 44e8206dc15f9a7a1f5f360c398b6994a2ad4139
+
+=== How to get token via API ===
+POST /auth/token/login/
+Body: { "username": "admin", "password": "admin@1234" }
+
+=== API Endpoints ===
+GET  /api/categories/
+GET  /api/menu-items/
+GET  /api/menu-items/<id>/
+GET  /api/groups/manager/users/         (admin only)
+POST /api/groups/manager/users/         (admin only)
+GET  /api/groups/delivery-crew/users/   (manager/admin)
+POST /api/groups/delivery-crew/users/   (manager/admin)
+GET  /api/cart/menu-items/
+POST /api/cart/menu-items/
+DELETE /api/cart/menu-items/
+GET  /api/orders/
+POST /api/orders/
+GET  /api/orders/<id>/
+PUT/PATCH /api/orders/<id>/
+DELETE /api/orders/<id>/
